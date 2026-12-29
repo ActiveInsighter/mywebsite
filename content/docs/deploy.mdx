@@ -1,0 +1,30 @@
+---
+title: 部署到腾讯云 EdgeOne
+description: 使用 EdgeOne CLI 登录并一键发布本站
+---
+
+本站已做好 **Next.js + Fumadocs + MUI** 的完整构建配置，可通过腾讯云 EdgeOne CLI 部署到 EdgeOne Pages。
+
+## 1. 登录 EdgeOne
+
+在终端运行：
+
+```bash
+edgeone login
+```
+
+按浏览器提示完成登录与区域选择。
+
+## 2. 初始化并部署
+
+```bash
+edgeone makers init
+edgeone makers deploy -n mywebsite
+```
+
+## 常用维护命令
+
+- `pnpm dev`：启动本地开发服务器
+- `pnpm build`：执行生产构建
+- `pnpm types:check`：TypeScript 类型检查
+- `pnpm lint`：ESLint 检查

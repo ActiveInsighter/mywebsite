@@ -1,0 +1,27 @@
+---
+title: 网站架构说明
+description: Next.js App Router + Fumadocs 17 + MUI + Tailwind CSS v4
+---
+
+本站采用 **混合模式** 构建：
+
+- **文档区**（`/docs`）：直接使用 Fumadocs 官方的 `DocsLayout` 与 `DocsPage`。
+- **展示与交互区**（`/`、`/blog`、`/projects`、`/about`）：使用 **MUI（Material UI）** 最新组件构建卡片、标签筛选、排版与按钮。
+
+## CSS 层叠顺序
+
+为了避免 Tailwind CSS v4 与 MUI（Emotion）产生样式优先级冲突，我们在 `src/app/global.css` 顶部声明了 CSS Cascade Layers：
+
+```css
+@layer theme, base, mui, components, utilities;
+
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+```
+
+同时在根布局使用 `@mui/material-nextjs/v16-appRouter` 的 `AppRouterCacheProvider`，并开启 `enableCssLayer: true`。
+
+## 深浅色主题同步
+
+Fumadocs 使用 `next-themes` 在 `<html>` 上切换 `.dark` class；MUI 通过 `cssVariables: { colorSchemeSelector: 'class' }` 自动响应同一个 class，无需额外状态桥接即可零闪烁同步。

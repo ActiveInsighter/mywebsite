@@ -1,0 +1,26 @@
+---
+title: 用 Fumadocs 与 MUI 搭建现代个人网站
+description: 记录如何将 Fumadocs 官方文档体验与 Material UI 组件库无缝融合在同一套 Next.js App Router 工程中。
+date: "2026-12-29"
+tags: ["Next.js", "Fumadocs", "MUI"]
+author: "ActiveInsighter"
+readingTime: "5 分钟"
+---
+
+想做一个集 **博客、文档、作品集** 于一体的个人网站，既希望文档区拥有极佳的阅读体验、目录大纲与全文搜索，又想在首页和作品集使用熟悉的 **Material UI（MUI）** 组件。
+
+## 为什么选择混合模式？
+
+Fumadocs 默认 UI 基于 **Tailwind CSS v4**，而 MUI 默认使用 **Emotion**。通过原生 CSS Cascade Layers：
+
+```css
+@layer theme, base, mui, components, utilities;
+```
+
+再配合 `AppRouterCacheProvider` 的 `enableCssLayer: true`，两套体系就能各司其职、互不打架。
+
+## 接下来的计划
+
+1. 完善更多个人项目案例与在线演示链接
+2. 接入 Giscus 评论区与 RSS 订阅
+3. 部署到腾讯云 EdgeOne Pages 并绑定自定义域名
