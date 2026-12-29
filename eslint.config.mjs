@@ -5,6 +5,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   globalIgnores([
     '.next/**',
+    '.edgeone/**',
     'out/**',
     'build/**',
     'next-env.d.ts',
